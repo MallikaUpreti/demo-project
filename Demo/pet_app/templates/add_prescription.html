@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Prescription</title>
+</head>
+<body>
+    <h1>Add Prescription for Medical Record ID: {{ record.id }}</h1>
+
+    <form id="prescriptionForm">
+        <label>Medicine Name:</label><br>
+        <input type="text" id="medicine_name"><br><br>
+
+        <label>Reason:</label><br>
+        <input type="text" id="reason"><br><br>
+
+        <label>Duration:</label><br>
+        <input type="text" id="duration"><br><br>
+
+        <button type="submit">Add Prescription</button>
+    </form>
+
+    <p id="response"></p>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('prescriptionForm');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                medicine_name: document.getElementById('medicine_name').value,
+                reason: document.getElementById('reason').value,
+                duration: document.getElementById('duration').value
+            };
+            const response = await fetch('', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+            const result = await response.json();
+            document.getElementById('response').innerText = result.message;
+            form.reset();
+        });
+    });
+    </script>
+</body>
+</html>

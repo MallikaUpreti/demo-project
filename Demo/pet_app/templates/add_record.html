@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Medical Record</title>
+</head>
+<body>
+    <h1>Add Medical Record for {{ pet.owner_email }}'s Pet (ID: {{ pet.id }})</h1>
+    <form id="recordForm">
+        <label>Past Disease:</label><br>
+        <input type="text" id="past_disease"><br><br>
+
+        <label>Vaccination:</label><br>
+        <input type="text" id="vaccination"><br><br>
+
+        <label>Last Checkup Date:</label><br>
+        <input type="date" id="last_checkup_date"><br><br>
+
+        <button type="submit">Add Record</button>
+    </form>
+
+    <p id="response"></p>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('recordForm');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                past_disease: document.getElementById('past_disease').value,
+                vaccination: document.getElementById('vaccination').value,
+                last_checkup_date: document.getElementById('last_checkup_date').value
+            };
+            const response = await fetch('', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+            const result = await response.json();
+            document.getElementById('response').innerText = result.message;
+            form.reset();
+        });
+    });
+    </script>
+</body>
+</html>

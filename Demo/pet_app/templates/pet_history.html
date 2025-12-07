@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pet History</title>
+</head>
+<body>
+    <h1>History for {{ pet.owner_email }}'s Pet (ID: {{ pet.id }})</h1>
+    <p>Breed: {{ pet.dog_breed }}, Age: {{ pet.age }}</p>
+
+    <h2>Medical Records / Appointments</h2>
+    {% if pet.medical_records %}
+        <ul>
+        {% for record in pet.medical_records %}
+            <li>
+                Past Disease: {{ record.past_disease }} |
+                Vaccination: {{ record.vaccination }} |
+                Last Checkup: {{ record.last_checkup_date }} |
+                <a href="/add_prescription/{{ record.id }}">Add Prescription</a>
+
+                {% if record.prescriptions %}
+                    <ul>
+                    {% for pres in record.prescriptions %}
+                        <li>
+                            Medicine: {{ pres.medicine_name }},
+                            Reason: {{ pres.reason }},
+                            Duration: {{ pres.duration }}
+                        </li>
+                    {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No prescriptions yet.</p>
+                {% endif %}
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No medical records yet.</p>
+    {% endif %}
+
+    <a href="/pets">Back to Pet List</a>
+</body>
+</html>

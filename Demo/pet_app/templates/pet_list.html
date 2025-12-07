@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pet List</title>
+</head>
+<body>
+    <h1>All Pets</h1>
+    <ul>
+        {% for pet in pets %}
+            <li>
+                ID: {{ pet.id }} |
+                Owner: {{ pet.owner_email }} |
+                Breed: {{ pet.dog_breed }} |
+                Age: {{ pet.age }} |
+                <a href="/add_record/{{ pet.id }}">Add Appointment</a> |
+                <a href="/add_prescription/{{ record.id }}">Add Prescription</a>
+                <a href="/pet_history/{{ pet.id }}">View History</a>
+
+
+                <a href="/pet_history/{{ pet.id }}">View History</a>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <a href="/">Add New Pet</a>
+</body>
+</html>
